@@ -37,6 +37,14 @@ AC on/off goes through MG's servers, so it only works if your MG account has the
 This project is not affiliated with MG, SAIC, or JSW MG Motor India.
 
 
+## v1.1.2b2.post1 (fork, for testing)
+
+- New Car On sensor, from the power mode and engine status the car sends.
+- Fast polling stays on while the car is on, also when it stands still with the AC off.
+- New Distance Today sensor for electric cars.
+- When the car wrongly sends a battery level of 0, Battery uses the level in its status reply.
+- The sunroof state refreshes after an unclear command result, as the windows do.
+
 ## v1.1.2b2 (beta)
 
 - Keeps the last good battery level and range when a parked car sends a wrong one.

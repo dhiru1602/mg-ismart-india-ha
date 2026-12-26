@@ -60,6 +60,34 @@ def _fill_saved(saved: Status, live: Status | None, electric: bool) -> Status:
     return replace(saved, **kept)
 
 
+def _real_soc(status: Status) -> Status:
+    """``status`` with the battery level the car also sends in ``extendedData1``.
+
+    The Tomahawk now and then sends a charge level of 0. Its fuel level, which the
+    client then uses, reads one lower than the real level.
+    """
+    charge = status.charge
+    basic = status.raw.get("basicVehicleStatus") if isinstance(status.raw, dict) else None
+    level = basic.get("extendedData1") if isinstance(basic, dict) else None
+    if (
+        charge is None
+        or charge._raw.get("powerLevelPrc") != 0
+        or type(level) is not int
+        or not 0 < level <= 100
+        # The meaning of the field is not documented, so the two must agree.
+        or status.fuel_level is None
+        or abs(level - status.fuel_level) > 3
+    ):
+        return status
+    return replace(status, charge=replace(charge, soc=float(level)))
+
+
+def car_is_on(status: Status) -> bool | None:
+    """False when power mode and engine status are both 0, None if neither was sent."""
+    modes = [m for m in (status.power_mode_raw, status.engine_status_raw) if m is not None]
+    return any(modes) if modes else None
+
+
 class MgIndiaCoordinator(DataUpdateCoordinator):
     def __init__(
         self,
@@ -123,7 +151,13 @@ class MgIndiaCoordinator(DataUpdateCoordinator):
             return snap
         self._live_status = s
         # A status poll wakes the car (CAN reads on), so CAN activity is not "active".
-        active = (s.charge and s.charge.is_charging) or s.climate_running or s.is_moving
+        # A car that is on stays active at a signal, where its speed is 0.
+        active = (
+            (s.charge and s.charge.is_charging)
+            or s.climate_running
+            or s.is_moving
+            or car_is_on(s)
+        )
         self.update_interval = timedelta(
             minutes=self.active_min if active else self.parked_min
         )
@@ -140,7 +174,7 @@ class MgIndiaCoordinator(DataUpdateCoordinator):
         # the charging frame (status.charge stays None when none arrives).
         caps = await c.refresh_capabilities()
         # The client keeps ordinary status when only the optional charge read is refused.
-        status = await c.status(include_charge=True)
+        status = _real_soc(await c.status(include_charge=True))
         if c.vin != vehicle.vin:
             raise MgIndiaApiError("VIN changed during snapshot")
         return Snapshot(vehicle, caps, status)
