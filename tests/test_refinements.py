@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import types
 
-from mg_ismart_india_client import (
+from custom_components.mg_ismart_india.bundled_client import (
     Capabilities,
     Snapshot,
     Status,

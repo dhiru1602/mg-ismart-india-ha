@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 import pytest
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.const import EntityCategory
-from mg_ismart_india_client import Capabilities, Snapshot, Status, Vehicle
+from custom_components.mg_ismart_india.bundled_client import Capabilities, Snapshot, Status, Vehicle
 
 from custom_components.mg_ismart_india.sensor import async_setup_entry
 

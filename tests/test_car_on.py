@@ -6,8 +6,8 @@ import types
 from datetime import timedelta
 
 import pytest
-from mg_ismart_india_client import MgIndiaCommandIndeterminate, Snapshot, Status, Vehicle
-from mg_ismart_india_client.newserver import old_charge
+from custom_components.mg_ismart_india.bundled_client import MgIndiaCommandIndeterminate, Snapshot, Status, Vehicle
+from custom_components.mg_ismart_india.bundled_client.newserver import old_charge
 
 from custom_components.mg_ismart_india import binary_sensor, coordinator as co, cover, sensor
 

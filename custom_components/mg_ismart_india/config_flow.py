@@ -14,14 +14,14 @@ from homeassistant.helpers.selector import (
     TextSelectorConfig,
     TextSelectorType,
 )
-from mg_ismart_india_client import (
+from .bundled_client import (
     MgIndiaApiError,
     MgIndiaClient,
     MgIndiaLoginRejected,
     MgIndiaMfaRequired,
     hash_control_pin,
 )
-from mg_ismart_india_client.crypto import normalize_phone
+from .bundled_client.crypto import normalize_phone
 from .const import (
     CONF_ALLOW_CONTROLS,
     CONF_PASSWORD,

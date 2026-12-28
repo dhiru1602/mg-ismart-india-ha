@@ -13,7 +13,7 @@ pytest.importorskip("pytest_homeassistant_custom_component")
 from aiohttp import ClientError
 from homeassistant.config_entries import ConfigEntryDisabler, ConfigEntryState
 from homeassistant.helpers import device_registry as dr, entity_registry as er, issue_registry as ir
-from mg_ismart_india_client import (
+from custom_components.mg_ismart_india.bundled_client import (
     Capabilities,
     MgIndiaApiError,
     MgIndiaLoginRejected,

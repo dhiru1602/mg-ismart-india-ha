@@ -8,7 +8,7 @@ from datetime import timedelta
 import pytest
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.update_coordinator import UpdateFailed
-from mg_ismart_india_client import (
+from custom_components.mg_ismart_india.bundled_client import (
     Capabilities,
     ChargeStatus,
     MgIndiaApiError,

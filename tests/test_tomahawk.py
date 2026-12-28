@@ -5,7 +5,7 @@ import asyncio
 import types
 
 import pytest
-from mg_ismart_india_client import MgIndiaClient, Snapshot, Status, Vehicle
+from custom_components.mg_ismart_india.bundled_client import MgIndiaClient, Snapshot, Status, Vehicle
 
 from custom_components.mg_ismart_india import button, cover, sensor
 

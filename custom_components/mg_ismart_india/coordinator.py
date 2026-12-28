@@ -13,7 +13,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from aiohttp import ClientError
-from mg_ismart_india_client import (
+from .bundled_client import (
     MgIndiaApiError,
     MgIndiaClient,
     MgIndiaCommandIndeterminate,

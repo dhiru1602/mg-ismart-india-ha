@@ -12,7 +12,7 @@ from aiohttp import ClientConnectionError
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import UpdateFailed
-from mg_ismart_india_client import (
+from custom_components.mg_ismart_india.bundled_client import (
     Capabilities,
     MgIndiaClient,
     Snapshot,
@@ -20,7 +20,7 @@ from mg_ismart_india_client import (
     Vehicle,
     newserver,
 )
-from mg_ismart_india_client import client as client_module
+from custom_components.mg_ismart_india.bundled_client import client as client_module
 
 import custom_components.mg_ismart_india as mod
 from custom_components.mg_ismart_india import binary_sensor, config_flow

@@ -6,8 +6,8 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryError, ConfigEntryNotReady
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.event import async_call_later
-from mg_ismart_india_client import MgIndiaClient, MgIndiaLoginRejected
-from mg_ismart_india_client.crypto import normalize_phone
+from .bundled_client import MgIndiaClient, MgIndiaLoginRejected
+from .bundled_client.crypto import normalize_phone
 from .const import (
     CONF_ALLOW_CONTROLS,
     CONF_PASSWORD,

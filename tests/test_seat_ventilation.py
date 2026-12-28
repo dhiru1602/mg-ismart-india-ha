@@ -3,8 +3,8 @@ import types
 
 import pytest
 from homeassistant.exceptions import HomeAssistantError
-from mg_ismart_india_client import Capabilities, MgIndiaClient, Snapshot, Status, Vehicle
-from mg_ismart_india_client import newserver
+from custom_components.mg_ismart_india.bundled_client import Capabilities, MgIndiaClient, Snapshot, Status, Vehicle
+from custom_components.mg_ismart_india.bundled_client import newserver
 
 from custom_components.mg_ismart_india import select
 from custom_components.mg_ismart_india.const import DOMAIN

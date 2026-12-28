@@ -12,7 +12,7 @@ from homeassistant import config_entries
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import UpdateFailed
-from mg_ismart_india_client import (
+from custom_components.mg_ismart_india.bundled_client import (
     MgIndiaApiError,
     MgIndiaClient,
     MgIndiaLoginRejected,

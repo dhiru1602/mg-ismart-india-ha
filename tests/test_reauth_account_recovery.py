@@ -7,7 +7,7 @@ import copy
 import pytest
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntryState
-from mg_ismart_india_client import MgIndiaLoginRejected, MgIndiaMfaRequired, Vehicle
+from custom_components.mg_ismart_india.bundled_client import MgIndiaLoginRejected, MgIndiaMfaRequired, Vehicle
 
 from test_account_reconfigure import NEW, OLD, _entry, _Harness
 

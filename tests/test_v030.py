@@ -5,7 +5,7 @@ from datetime import timedelta
 from custom_components.mg_ismart_india import async_setup_entry, async_unload_entry
 from custom_components.mg_ismart_india.config_flow import options_from_user_input
 from custom_components.mg_ismart_india.coordinator import MgIndiaCoordinator
-from mg_ismart_india_client import (
+from custom_components.mg_ismart_india.bundled_client import (
     Capabilities,
     GpsPosition,
     GpsStatus,
@@ -166,7 +166,7 @@ def test_unanswered_first_refresh_retries_once_at_parked_interval(monkeypatch):
 def test_window_command_indeterminate_refreshes_once_after_lock():
     import pytest
     from custom_components.mg_ismart_india.cover import MgSunroof, MgWindows
-    from mg_ismart_india_client import MgIndiaCommandIndeterminate
+    from custom_components.mg_ismart_india.bundled_client import MgIndiaCommandIndeterminate
 
     async def run():
         client = MgIndiaClient(None, "9876543210", "pw")
